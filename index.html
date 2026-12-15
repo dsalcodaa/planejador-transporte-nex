@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEX · Planejador de Redes de Transporte</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="mapa"></div>
+
+<header class="topo caixa">
+  <img src="assets/nex_logo.png" alt="NEX" class="logo">
+  <div>
+    <input id="nomeRede" class="nome-rede" aria-label="Nome da rede">
+    <div class="sub">Planejador de Redes de Transporte</div>
+  </div>
+</header>
+
+<section class="kpis caixa" aria-label="Indicadores da rede">
+  <div><b id="kObra">—</b><span>custo de obra estimado</span></div>
+  <div><b id="kLinhas">0</b><span>linhas</span></div>
+  <div><b id="kKm">0</b><span>km</span></div>
+  <div><b id="kEst">0</b><span>estações</span></div>
+  <div><b id="kPax">0</b><span>passageiros/dia</span></div>
+</section>
+
+<div class="canto caixa">
+  <label>Base
+    <select id="base">
+      <option value="osm">Mapa</option>
+      <option value="claro">Claro</option>
+      <option value="escuro">Escuro</option>
+      <option value="satelite">Satélite</option>
+    </select>
+  </label>
+  <button id="bArquivo" class="sec">Arquivo ▾</button>
+  <div id="menuArquivo" class="menu caixa" hidden>
+    <button data-acao="salvarJson">Baixar rede (.json)</button>
+    <button data-acao="abrirJson">Abrir rede (.json)</button>
+    <button data-acao="geojson">Exportar GeoJSON</button>
+    <button data-acao="importarGeojson">Importar linhas (GeoJSON)</button>
+    <button data-acao="enquadrar">Enquadrar a rede</button>
+    <button data-acao="nova">Nova rede em branco</button>
+  </div>
+  <input type="file" id="arquivo" accept=".json,.geojson" hidden>
+</div>
+
+<div id="dica" class="dica caixa" hidden></div>
+
+<aside id="painel" class="painel caixa" hidden></aside>
+
+<nav class="barra caixa" aria-label="Ferramentas">
+  <button data-ferr="selecionar" class="ativo" title="Selecionar (V)">Selecionar</button>
+  <div class="grupo">
+    <button data-ferr="linha" title="Nova linha (L)">+ Nova linha</button>
+    <select id="modoLinha" aria-label="Modal da nova linha"></select>
+  </div>
+  <button data-ferr="estacao" title="Estação (S)">Estação</button>
+  <button data-ferr="conexao" title="Conexão a pé (C)">Conexão</button>
+  <span class="sep"></span>
+  <button id="bBusca">Local</button>
+  <button id="bLinhas">Linhas</button>
+  <button id="bRelatorios">Relatórios</button>
+  <button id="bParametros">Parâmetros</button>
+  <span class="sep"></span>
+  <button id="bDesfazer" title="Desfazer (Ctrl+Z)">↶</button>
+  <button id="bRefazer" title="Refazer (Ctrl+Y)">↷</button>
+</nav>
+
+<dialog id="modal">
+  <div class="modal-topo"><h2 id="modalTitulo"></h2><button id="fecharModal" aria-label="Fechar">✕</button></div>
+  <div id="modalCorpo"></div>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
